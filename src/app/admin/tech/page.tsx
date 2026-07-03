@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
+
 import { useEffect, useState } from "react";
 import Sidebar from "@/app/admin/Sidebar";
 import { supabase } from "@/lib/supabase";
@@ -48,7 +50,7 @@ export default function TechStackPage() {
       .select("*");
 
     const sorted = (data || []).sort(
-      (a, b) =>
+      (a: any, b: any) =>
         new Date(a.created_at).getTime() -
         new Date(b.created_at).getTime()
     );

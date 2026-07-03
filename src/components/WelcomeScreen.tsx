@@ -152,7 +152,7 @@ export default function WelcomeScreen() {
                 letterSpacing: '-0.05em',
               }}
             >
-              to my
+              to
             </motion.span>
           </div>
 
@@ -175,7 +175,7 @@ export default function WelcomeScreen() {
               whiteSpace: 'nowrap',
             }}
           >
-            Portfolio Website
+            Sanjivani's Portfolio
           </motion.h1>
         </div>
 
@@ -199,7 +199,7 @@ export default function WelcomeScreen() {
     color: 'rgba(255,255,255,0.7)',
   }}
 >
-  www.rifqi.vercel.app
+  hey there
 </motion.div>
       </motion.div>
     </div>

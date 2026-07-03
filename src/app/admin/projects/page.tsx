@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Sidebar from "@/app/admin/Sidebar";
@@ -44,7 +46,7 @@ export default function ProjectsPage() {
 
     if (!error && data) {
       const sortedProjects = data.sort(
-        (a, b) =>
+        (a: any, b: any) =>
           new Date(a.created_at).getTime() -
           new Date(b.created_at).getTime()
       );

@@ -106,16 +106,19 @@ export default function About() {
       icon: <Code size={16} />,
       value: String(projectCount),
       title: "PROJECTS",
+      subtitle: "Featured Work",
     },
     {
       icon: <Award size={16} />,
       value: String(certificateCount),
-      title: "CERTIFICATES",
+      title: "TECH STACK",
+      subtitle: "Modern Technologies",
     },
     {
       icon: <Globe size={16} />,
       value: String(projectCount + certificateCount),
-      title: "COMPLETED WORKS",
+      title: "FULL STACK",
+      subtitle: "Production Ready",
     },
   ];
 
@@ -172,9 +175,8 @@ export default function About() {
                   color: "var(--text-primary)",
                 }}
               >
-                <div>Rifqi</div>
-                <div>Muhammad</div>
-                <div>Aliya</div>
+                <div>Sanjivani</div>
+                <div>Ramtekkar</div>
               </div>
             </motion.div>
 
@@ -198,10 +200,14 @@ export default function About() {
                 maxWidth: isMobile ? "100%" : "490px",
               }}
             >
-              Fresh Graduate SMK Rekayasa Perangkat Lunak lulusan 2026 dengan
-              passion di bidang frontend development dan UI modern. Berfokus
-              pada pembuatan website clean, responsif, dan visual yang kuat
-              untuk menghadirkan pengalaman digital yang optimal.
+              Full Stack Developer passionate about building modern, scalable,
+              and user-centric web applications. I specialize in creating
+              responsive interfaces, secure backend systems, and interactive
+              digital experiences using React, Next.js, TypeScript, Node.js,
+              and MongoDB. My work includes production-ready projects like the
+              Soliva Guard E-Commerce Platform and a modern developer portfolio
+              focused on performance, clean architecture, and exceptional user
+              experience.
             </motion.p>
 
             {/* QUOTE */}
@@ -229,8 +235,8 @@ export default function About() {
                 width: "fit-content",
               }}
             >
-              “Turning ideas into clean, modern, and meaningful digital
-              experiences.”
+              “Turning ideas into scalable web applications with clean code and
+              modern design.”
             </motion.div>
 
             {/* BUTTONS */}
@@ -276,7 +282,7 @@ export default function About() {
                   }}
                 >
                   <FileText size={14} />
-                  Download CV
+                  Download Resume
                 </button>
               </a>
 
@@ -308,7 +314,7 @@ export default function About() {
                 }}
               >
                 <ArrowUpRight size={14} />
-                View Projects
+                Explore Projects
               </button>
             </motion.div>
           </motion.div>
@@ -411,6 +417,16 @@ export default function About() {
                 }}
               >
                 {item.title}
+              </div>
+
+              <div
+                style={{
+                  fontSize: 11,
+                  color: "var(--text-muted)",
+                  marginTop: 2,
+                }}
+              >
+                {item.subtitle}
               </div>
 
               <div

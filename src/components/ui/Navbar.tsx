@@ -156,16 +156,26 @@ export default function Navbar() {
           border: '1px solid var(--border)',
         }}
       >
-        <span
-          style={{
-            fontFamily: "'DM Mono', monospace",
-            fontSize: 13,
-            color: 'var(--text-secondary)',
-            letterSpacing: '0.1em',
-          }}
-        >
-          rifqi.dev
-        </span>
+       <a
+  href="mailto:sanjivaniramtekkar@gmail.com"
+  style={{
+    fontFamily: "'DM Mono', monospace",
+    fontSize: 13,
+    color: 'var(--text-secondary)',
+    letterSpacing: '0.1em',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    transition: 'all 0.3s ease',
+  }}
+  onMouseEnter={(e) => {
+    e.currentTarget.style.color = 'var(--accent)';
+  }}
+  onMouseLeave={(e) => {
+    e.currentTarget.style.color = 'var(--text-secondary)';
+  }}
+>
+  sanjivaniramtekkar@gmail.com
+</a>
 
         {!isMobile && (
           <div style={{ display: 'flex', gap: 40 }}>
