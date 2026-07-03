@@ -26,7 +26,7 @@ export default function WelcomeScreen() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{
-          duration: 2,
+          duration: 0.8,
           ease: [0.22, 1, 0.36, 1],
         }}
         style={{
@@ -37,7 +37,7 @@ export default function WelcomeScreen() {
           alignItems: 'center',
           gap: '16px',
           width: '100%',
-          maxWidth: '320px',
+          maxWidth: '400px',
         }}
       >
         {/* ICONS */}
@@ -48,7 +48,7 @@ export default function WelcomeScreen() {
             hidden: {},
             visible: {
               transition: {
-                staggerChildren: 0.35,
+                staggerChildren: 0.15,
               },
             },
           }}
@@ -67,7 +67,7 @@ export default function WelcomeScreen() {
                   opacity: 0,
                   scale: 0.3,
                   rotate: -140,
-                  y: 60,
+                  y: 40,
                 },
                 visible: {
                   opacity: 1,
@@ -77,12 +77,8 @@ export default function WelcomeScreen() {
                 },
               }}
               transition={{
-                duration: 1.8,
+                duration: 0.9,
                 ease: [0.22, 1, 0.36, 1],
-              }}
-              animate={{
-                y: [0, -6, 0],
-                rotate: [0, 2, -2, 0],
               }}
               style={{
                 width: '42px',
@@ -107,100 +103,127 @@ export default function WelcomeScreen() {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: '2px',
+            gap: '4px',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              flexWrap: 'wrap',
-            }}
-          >
-            {/* Welcome */}
-            <motion.span
-              initial={{ opacity: 0, x: 120 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                delay: 1.2,
-                duration: 1.6,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              style={{
-                fontSize: 'clamp(18px, 3vw, 30px)',
-                fontWeight: 800,
-                letterSpacing: '-0.05em',
-              }}
-            >
-              Welcome
-            </motion.span>
-
-            {/* to my */}
-            <motion.span
-              initial={{ opacity: 0, x: -120 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                delay: 1.5,
-                duration: 1.6,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              style={{
-                fontSize: 'clamp(18px, 3vw, 30px)',
-                fontWeight: 800,
-                letterSpacing: '-0.05em',
-              }}
-            >
-              to
-            </motion.span>
-          </div>
-
-          {/* Portfolio */}
-          <motion.h1
-            initial={{ opacity: 0, y: 70 }}
+          {/* Welcome to My */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              delay: 1.8,
-              duration: 1.6,
+              delay: 0.5,
+              duration: 0.8,
               ease: [0.22, 1, 0.36, 1],
             }}
             style={{
-              fontSize: 'clamp(18px, 3vw, 30px)',
-              fontWeight: 800,
-              letterSpacing: '-0.05em',
-              lineHeight: 1.15,
-              margin: 0,
-              textAlign: 'center',
-              whiteSpace: 'nowrap',
+              fontSize: 'clamp(16px, 2.5vw, 24px)',
+              fontWeight: 500,
+              letterSpacing: '-0.02em',
+              color: 'rgba(255,255,255,0.7)',
             }}
           >
-            Sanjivani's Portfolio
+            Welcome to My
+          </motion.div>
+
+          {/* Sanjivani Ramtekkar */}
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              delay: 0.7,
+              duration: 0.9,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            style={{
+              fontSize: 'clamp(24px, 4vw, 40px)',
+              fontWeight: 800,
+              letterSpacing: '-0.05em',
+              lineHeight: 1.1,
+              margin: 0,
+              textAlign: 'center',
+            }}
+          >
+            Sanjivani Ramtekkar
           </motion.h1>
+
+          {/* Developer Portfolio */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              delay: 0.9,
+              duration: 0.8,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            style={{
+              fontSize: 'clamp(12px, 1.8vw, 16px)',
+              fontWeight: 500,
+              letterSpacing: '0.15em',
+              textTransform: 'uppercase',
+              color: 'rgba(255,255,255,0.5)',
+              marginTop: '4px',
+            }}
+          >
+            Developer Portfolio
+          </motion.div>
         </div>
 
-        {/* DOMAIN CAPSULE */}
+        {/* TAGLINE */}
         <motion.div
-  initial={{ opacity: 0, y: -40 }} // ⬅️ dari atas
-  animate={{ opacity: 1, y: 0 }}
-  transition={{
-    delay: 2.1,
-    duration: 1.6,
-    ease: [0.22, 1, 0.36, 1],
-  }}
-  style={{
-    padding: '6px 14px',
-    borderRadius: '999px',
-    border: '1px solid rgba(255,255,255,0.12)',
-    background: 'rgba(255,255,255,0.04)',
-    backdropFilter: 'blur(10px)',
-    fontSize: '12px',
-    letterSpacing: '0.12em',
-    color: 'rgba(255,255,255,0.7)',
-  }}
->
-  hey there
-</motion.div>
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            delay: 1.1,
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          style={{
+            padding: '6px 16px',
+            borderRadius: '999px',
+            border: '1px solid rgba(255,255,255,0.12)',
+            background: 'rgba(255,255,255,0.04)',
+            backdropFilter: 'blur(10px)',
+            fontSize: '11px',
+            letterSpacing: '0.1em',
+            color: 'rgba(255,255,255,0.6)',
+            textTransform: 'uppercase',
+          }}
+        >
+          Building Scalable Digital Products
+        </motion.div>
+
+        {/* LOADING LINE */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{
+            delay: 1.0,
+            duration: 0.4,
+          }}
+          style={{
+            width: '120px',
+            height: '1px',
+            background: 'rgba(255,255,255,0.1)',
+            borderRadius: '999px',
+            overflow: 'hidden',
+            marginTop: '8px',
+          }}
+        >
+          <motion.div
+            initial={{ x: '-100%' }}
+            animate={{ x: '100%' }}
+            transition={{
+              duration: 1.2,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+            style={{
+              width: '60%',
+              height: '100%',
+              background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)',
+            }}
+          />
+        </motion.div>
       </motion.div>
     </div>
   )

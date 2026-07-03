@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import App from "@/components/band/App";
 import TextType from "@/components/band/TextType";
 
-const skills = ["Typescript", "React.js", "Tailwind"];
+const skills = ["React.js", "Next.js", "Node.js"];
 
 type HeroProps = {
   showApp: boolean;
@@ -92,7 +92,7 @@ export default function Hero({ showApp }: HeroProps) {
               textTransform: "uppercase",
             }}
           >
-            ✦ Available for work
+            ✦ AVAILABLE FOR WORK
           </span>
         </motion.div>
 
@@ -118,7 +118,7 @@ export default function Hero({ showApp }: HeroProps) {
               marginBottom: 0,
             }}
           >
-            Frontend
+            Full Stack
           </motion.h1>
 
           <motion.h1
@@ -146,6 +146,52 @@ export default function Hero({ showApp }: HeroProps) {
           </motion.h1>
         </div>
 
+        {/* SECONDARY HEADING */}
+        <motion.div
+          initial={false}
+          animate={
+            startAnim
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 30 }
+          }
+          transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          style={{ marginBottom: 8 }}
+        >
+          <span
+            style={{
+              fontFamily: "'DM Mono', monospace",
+              fontSize: 14,
+              color: "var(--text-muted)",
+              letterSpacing: "0.05em",
+            }}
+          >
+            Building Scalable Digital Products
+          </span>
+        </motion.div>
+
+        {/* NAME */}
+        <motion.div
+          initial={false}
+          animate={
+            startAnim
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 20 }
+          }
+          transition={{ duration: 0.8, delay: 0.35 }}
+          style={{ marginBottom: 12 }}
+        >
+          <span
+            style={{
+              fontSize: 18,
+              fontWeight: 700,
+              color: "var(--text-primary)",
+              letterSpacing: "-0.01em",
+            }}
+          >
+            Sanjivani Ramtekkar
+          </span>
+        </motion.div>
+
         {/* STATUS */}
         <motion.div
           initial={false}
@@ -162,7 +208,7 @@ export default function Hero({ showApp }: HeroProps) {
             }}
           >
             <TextType
-              text={["Junior Programmer", "fresh Graduate", "Happy coding!"]}
+              text={["Full Stack Web Developer", "Fresh Graduate", "Happy coding!"]}
               typingSpeed={75}
               pauseDuration={1500}
               showCursor
@@ -185,7 +231,7 @@ export default function Hero({ showApp }: HeroProps) {
           style={{
             marginBottom: 28,
             width: "100%",
-            maxWidth: 460, // batas lebar biar jadi 3 baris
+            maxWidth: 460, // max width to keep it to 3 lines
           }}
         >
           <p
@@ -197,9 +243,11 @@ export default function Hero({ showApp }: HeroProps) {
               textWrap: "pretty",
             }}
           >
-            Menciptakan website modern dengan tampilan clean, responsif, dan
-            elegan. Mengubah ide dan desain menjadi pengalaman digital yang
-            menarik dan mudah digunakan.
+            I build modern, scalable, and user-focused web applications using
+            React, Next.js, JavaScript, TypeScript, Node.js, Express.js, and
+            MongoDB. Passionate about transforming ideas into high-quality
+            digital products through clean code, responsive design, and
+            exceptional user experiences.
           </p>
         </motion.div>
 
@@ -264,7 +312,7 @@ export default function Hero({ showApp }: HeroProps) {
               color: "var(--text-muted)",
             }}
           >
-            ↓ explore my work below
+            ↓ Explore My Featured Projects
           </span>
 
           <span
@@ -274,7 +322,7 @@ export default function Hero({ showApp }: HeroProps) {
               color: "var(--text-muted)",
             }}
           >
-            ↗ open to full-time & freelance opportunities
+            ↗ Open to Full-Time Opportunities
           </span>
         </motion.div>
       </div>

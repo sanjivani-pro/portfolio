@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import ContactForm from './ContactForm'
-import CommentsSection from './CommentsSection'
+import ProfessionalInfo from './ProfessionalInfo'
 
 const smoothEase: [number, number, number, number] = [
   0.22,
@@ -29,41 +29,33 @@ export default function ContactSection() {
     duration: 0.8,
     ease: smoothEase,
   }}
-  viewport={{ once: false, amount: 0.3 }}
+  viewport={{ once: true, amount: 0.3 }}
   className="text-center mb-12 sm:mb-14 lg:mb-16"
 >
   <motion.h1
-    initial={{ opacity: 0, y: 50 }}
+    initial={{ opacity: 0, y: 40 }}
     whileInView={{ opacity: 1, y: 0 }}
-    animate={{
-      y: [0, -10, 0],
-    }}
+    viewport={{ once: true }}
     transition={{
-      duration: 4,
-      repeat: Infinity,
-      ease: 'easeInOut',
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
     }}
-    viewport={{ once: false }}
     className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4"
   >
-    Contact Me
+    Let's Connect
   </motion.h1>
 
   <motion.p
-    initial={{ opacity: 0, y: 35 }}
+    initial={{ opacity: 0, y: 40 }}
     whileInView={{ opacity: 1, y: 0 }}
-    animate={{
-      y: [0, -5, 0],
-    }}
+    viewport={{ once: true }}
     transition={{
-      duration: 4.4,
-      repeat: Infinity,
-      ease: 'easeInOut',
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
     }}
-    viewport={{ once: false }}
     className="text-white/60 text-sm sm:text-base max-w-xl sm:max-w-2xl mx-auto leading-relaxed"
   >
-    Have something in mind? Send a message and let's connect.
+    Looking for a Full Stack Developer? I'd love to discuss your project, collaborate on exciting ideas, or explore new career opportunities.
   </motion.p>
 </motion.div>
 
@@ -82,14 +74,14 @@ export default function ContactSection() {
           <ContactForm />
         </div>
 
-        {/* COMMENTS */}
+        {/* PROFESSIONAL INFO */}
         <div className="w-full">
-          <CommentsSection />
+          <ProfessionalInfo />
         </div>
       </div>
  {/* COPYRIGHT */}
 <div className="mt-20 text-center text-xs text-white/35">
-  © 2026 Rifqi Muhammad Aliya — All rights reserved.
+  © 2026 Sanjivani Ramtekkar — All rights reserved.
 </div>
     </section>
   )

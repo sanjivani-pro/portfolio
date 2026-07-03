@@ -42,27 +42,27 @@ const fieldVariants: Variants = {
 const socialLinks = [
   {
     title: 'Instagram',
-    user: '@instagram',
+    user: '@sanjivani',
     icon: FaInstagram,
-    link: 'https://www.instagram.com/itsmeikky_12?igsh=ZHFpMTJ1bHQzeDAx',
+    link: '#',
   },
   {
     title: 'Youtube',
-    user: '@youtube',
+    user: '@sanjivani',
     icon: FaYoutube,
-    link: 'https://youtube.com/@zettaajah?si=QRjJGD4zCQG8aIHX',
+    link: '#',
   },
   {
     title: 'Github',
-    user: '@github',
+    user: '@sanjivani',
     icon: FaGithub,
-    link: 'https://github.com/RifqiMuhammadAliya12',
+    link: '#',
   },
   {
     title: 'TikTok',
-    user: '@tiktok',
+    user: '@sanjivani',
     icon: FaTiktok,
-    link: 'https://www.tiktok.com/@itsme.ikky_?_r=1&_t=ZS-95yAYr5PHUb',
+    link: '#',
   },
 ]
 
@@ -72,7 +72,7 @@ export default function ContactForm() {
       initial={{ opacity: 0, x: -40 }}
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, ease: smoothEase }}
-      viewport={{ once: false, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.2 }}
       className="rounded-[28px] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-5 md:p-8 flex flex-col h-full"
     >
       {/* HEADER */}
@@ -80,16 +80,17 @@ export default function ContactForm() {
         variants={fieldVariants}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: false }}
+        viewport={{ once: true }}
         transition={{ delay: 0.05 }}
       >
         <h2 className="text-2xl md:text-3xl font-bold mb-3">
-          Hubungi Saya
+          Get In Touch
         </h2>
 
         <p className="text-sm text-white/50 mb-7">
-          Feel free to reach out if you want to collaborate,
-          discuss ideas, or simply say hello.
+          I'm always open to discussing new opportunities, collaborating on
+          innovative projects, or connecting with fellow developers. Feel
+          free to send me a message anytime.
         </p>
       </motion.div>
 
@@ -100,14 +101,14 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.1 }}
         >
           <div className="relative">
             <User className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
 
             <input
-              placeholder="Your Name"
+              placeholder="Enter your full name"
               className="w-full rounded-2xl border border-white/15 bg-black/20 pl-12 pr-4 py-4 outline-none transition duration-200 focus:border-white focus:ring-1 focus:ring-white/40"
             />
           </div>
@@ -118,14 +119,14 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.16 }}
         >
           <div className="relative">
             <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40" />
 
             <input
-              placeholder="Your Email"
+              placeholder="Enter your email address"
               className="w-full rounded-2xl border border-white/15 bg-black/20 pl-12 pr-4 py-4 outline-none transition duration-200 focus:border-white focus:ring-1 focus:ring-white/40"
             />
           </div>
@@ -136,7 +137,7 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.22 }}
         >
           <div className="relative">
@@ -144,7 +145,7 @@ export default function ContactForm() {
 
             <textarea
               rows={5}
-              placeholder="Your Message"
+              placeholder="Tell me about your project or opportunity..."
               className="w-full rounded-2xl border border-white/15 bg-black/20 pl-12 pr-4 py-4 outline-none resize-none transition duration-200 focus:border-white focus:ring-1 focus:ring-white/40"
             />
           </div>
@@ -155,7 +156,7 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.28 }}
           whileHover={{
             scale: 1.06,
@@ -175,7 +176,7 @@ export default function ContactForm() {
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.34 }}
           className="text-sm text-white/55 mb-4"
         >
@@ -184,13 +185,13 @@ export default function ContactForm() {
 
         {/* LINKEDIN */} 
         <motion.a
-          href="https://www.linkedin.com/in/rifqimuhammadaliya/"  
+          href="#"  
           target="_blank"
           rel="noopener noreferrer"
           variants={fieldVariants}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false }}
+          viewport={{ once: true }}
           transition={{ delay: 0.36 }}
           whileHover={{
             scale: 1.05,
@@ -230,7 +231,7 @@ export default function ContactForm() {
                 variants={fieldVariants}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: false }}
+                viewport={{ once: true }}
                 transition={{
                   delay: 0.42 + i * 0.05,
                 }}

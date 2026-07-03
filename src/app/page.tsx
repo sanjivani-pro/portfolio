@@ -59,7 +59,7 @@ useEffect(() => {
       setShowWelcome(false)
       setShowApp(true)
       setIntroPlayed()
-    }, 2800)
+    }, 1500)
 
     return () => clearTimeout(timer)
   } else {
