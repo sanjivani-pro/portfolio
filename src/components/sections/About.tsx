@@ -59,6 +59,7 @@ const pop: Variants = {
 
 export default function About() {
   const [isMobile, setIsMobile] = useState<boolean | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const [projectCount, setProjectCount] = useState(0);
   const [certificateCount, setCertificateCount] = useState(0);
@@ -87,8 +88,21 @@ export default function About() {
     }
   };
 
+  const scrollToTarget = (index: number) => {
+    setActiveIndex(index);
 
-  const scrollToPortfolio = () => {
+    const tabs: Record<number, string> = {
+      0: "projects",
+      1: "certificates",
+      2: "techstack",
+    };
+
+    window.dispatchEvent(
+      new CustomEvent("about-navigate", {
+        detail: { tab: tabs[index] },
+      })
+    );
+
     const el = document.getElementById("portfolio");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -107,14 +121,14 @@ export default function About() {
     {
       icon: <Award size={16} />,
       value: String(certificateCount),
-      title: "TECH STACK",
-      subtitle: "Modern Technologies",
+      title: "CERTIFICATES",
+      subtitle: "Verified Skills",
     },
     {
       icon: <Globe size={16} />,
       value: String(projectCount + certificateCount),
-      title: "FULL STACK",
-      subtitle: "Production Ready",
+      title: "TECH STACK",
+      subtitle: "Modern Technologies",
     },
   ];
 
@@ -284,7 +298,7 @@ export default function About() {
 
               {/* VIEW PROJECTS */}
               <button
-                onClick={scrollToPortfolio}
+                onClick={() => scrollToTarget(0)}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -370,11 +384,14 @@ export default function About() {
               key={i}
               variants={pop}
               whileHover={{ scale: 1.03 }}
+              onClick={() => scrollToTarget(i)}
               style={{
                 position: "relative",
                 padding: 18,
                 borderRadius: 16,
-                border: "1px solid var(--border)",
+                border: activeIndex === i
+                  ? "1px solid var(--accent)"
+                  : "1px solid var(--border)",
                 background: "var(--bg-card)",
                 cursor: "pointer",
               }}
@@ -426,7 +443,6 @@ export default function About() {
               </div>
 
               <div
-                onClick={scrollToPortfolio}
                 style={{
                   position: "absolute",
                   bottom: 14,

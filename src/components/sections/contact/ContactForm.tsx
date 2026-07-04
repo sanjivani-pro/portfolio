@@ -6,16 +6,7 @@ import {
   User,
   Mail,
   MessageSquare,
-  ArrowUpRight,
 } from 'lucide-react'
-
-import {
-  FaLinkedinIn,
-  FaInstagram,
-  FaGithub,
-  FaYoutube,
-  FaTiktok,
-} from 'react-icons/fa'
 
 const smoothEase: [number, number, number, number] = [
   0.22,
@@ -39,33 +30,6 @@ const fieldVariants: Variants = {
   },
 }
 
-const socialLinks = [
-  {
-    title: 'Instagram',
-    user: '@sanjivani',
-    icon: FaInstagram,
-    link: '#',
-  },
-  {
-    title: 'Youtube',
-    user: '@sanjivani',
-    icon: FaYoutube,
-    link: '#',
-  },
-  {
-    title: 'Github',
-    user: '@sanjivani',
-    icon: FaGithub,
-    link: '#',
-  },
-  {
-    title: 'TikTok',
-    user: '@sanjivani',
-    icon: FaTiktok,
-    link: '#',
-  },
-]
-
 export default function ContactForm() {
   return (
     <motion.div
@@ -73,7 +37,7 @@ export default function ContactForm() {
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.8, ease: smoothEase }}
       viewport={{ once: true, amount: 0.2 }}
-      className="rounded-[28px] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-5 md:p-8 flex flex-col h-full"
+      className="rounded-[28px] border border-white/10 bg-white/[0.04] backdrop-blur-xl p-5 md:p-8 flex flex-col"
     >
       {/* HEADER */}
       <motion.div
@@ -168,101 +132,6 @@ export default function ContactForm() {
           <Send size={16} />
           Send Message
         </motion.button>
-      </div>
-
-      {/* SOCIAL */}
-      <div className="border-t border-white/10 pt-5 mt-6">
-        <motion.p
-          variants={fieldVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          transition={{ delay: 0.34 }}
-          className="text-sm text-white/55 mb-4"
-        >
-          Connect With Me
-        </motion.p>
-
-        {/* LINKEDIN */} 
-        <motion.a
-          href="#"  
-          target="_blank"
-          rel="noopener noreferrer"
-          variants={fieldVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          transition={{ delay: 0.36 }}
-          whileHover={{
-            scale: 1.05,
-            transition: { duration: 0.12 },
-          }}
-          className="group relative overflow-hidden rounded-2xl border border-white/10 bg-black/20 p-4 mb-3 flex items-center justify-between"
-        >
-          <div className="absolute inset-0 bg-white/[0.04] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-700 ease-out" />
-
-          <div className="relative z-10 flex items-center gap-3">
-            <FaLinkedinIn />
-
-            <div>
-              <p className="text-sm font-medium">LinkedIn</p>
-              <p className="text-xs text-white/35">@linkedin</p>
-            </div>
-          </div>
-
-          <div className="relative z-10 opacity-0 group-hover:opacity-100 transition">
-            <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center">
-              <ArrowUpRight size={14} />
-            </div>
-          </div>
-        </motion.a>
-
-        {/* GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {socialLinks.map((item, i) => {
-            const Icon = item.icon
-
-            return (
-              <motion.a
-                key={i}
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                variants={fieldVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-                transition={{
-                  delay: 0.42 + i * 0.05,
-                }}
-                whileHover={{
-                  scale: 1.06,
-                  transition: { duration: 0.12 },
-                }}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-black/20 p-3 flex items-center justify-between"
-              >
-                <div className="absolute inset-0 bg-white/[0.04] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-700 ease-out" />
-
-                <div className="relative z-10 flex items-center gap-3">
-                  <Icon />
-
-                  <div>
-                    <p className="text-sm">{item.title}</p>
-                    <p className="text-[11px] text-white/35">
-                      {item.user}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="relative z-10 opacity-0 group-hover:opacity-100 transition">
-                  <div className="w-6 h-6 rounded-md bg-white/10 flex items-center justify-center">
-                    <ArrowUpRight size={12} />
-                  </div>
-                </div>
-              </motion.a>
-            )
-          })}
-        </div>
       </div>
     </motion.div>
   )

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   X,
@@ -36,6 +36,17 @@ export default function PortfolioShowcase() {
 
   const [showAllProjects, setShowAllProjects] =
     useState(false)
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const tab = (e as CustomEvent).detail?.tab
+      if (tab) {
+        setActiveTab(tab)
+      }
+    }
+    window.addEventListener('about-navigate', handler)
+    return () => window.removeEventListener('about-navigate', handler)
+  }, [])
 
   const displayedProjects = showAllProjects
     ? projects

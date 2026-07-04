@@ -67,12 +67,12 @@ const links = [
   {
     icon: FaGithub,
     label: 'GitHub',
-    url: '#',
+    url: 'https://github.com/sanjivani-pro',
   },
   {
     icon: FaLinkedinIn,
     label: 'LinkedIn',
-    url: '#',
+    url: 'https://www.linkedin.com/in/sanjivani-ramtekkar-466591271/',
   },
   {
     icon: Download,
