@@ -4,7 +4,6 @@ export const dynamic = 'force-dynamic';
 
 import { useEffect, useState } from "react";
 import Sidebar from "@/app/admin/Sidebar";
-import { supabase } from "@/lib/supabase";
 import { Plus, Trash2, Pencil, X, Upload } from "lucide-react";
 import Swal from "sweetalert2";
 
@@ -23,39 +22,20 @@ export default function TechStackPage() {
 
   useEffect(() => {
     fetchTechStacks();
-
-    const channel = supabase
-      .channel("techstack-realtime")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "tech_stack",
-        },
-        () => {
-          fetchTechStacks();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
   }, []);
 
   const fetchTechStacks = async () => {
-    const { data } = await supabase
-      .from("tech_stack")
-      .select("*");
-
-    const sorted = (data || []).sort(
-      (a: any, b: any) =>
-        new Date(a.created_at).getTime() -
-        new Date(b.created_at).getTime()
-    );
-
-    setTechStacks(sorted);
+    const res = await fetch("/api/tech");
+    if (res.ok) {
+      const json = await res.json();
+      const data = json.data;
+      const sorted = (data || []).sort(
+        (a: any, b: any) =>
+          new Date(a.created_at).getTime() -
+          new Date(b.created_at).getTime()
+      );
+      setTechStacks(sorted);
+    }
     setLoading(false);
   };
 
@@ -83,36 +63,30 @@ export default function TechStackPage() {
     let logoUrl = preview;
 
     if (logo) {
-      const fileName = `tech-${Date.now()}-${logo.name}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from("tech-stack")
-        .upload(fileName, logo);
-
-      if (!uploadError) {
-        const { data } = supabase.storage
-          .from("tech-stack")
-          .getPublicUrl(fileName);
-
-        logoUrl = data.publicUrl;
+      const formData = new FormData();
+      formData.append('file', logo);
+      const uploadRes = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData
+      });
+      if (uploadRes.ok) {
+        const uploadJson = await uploadRes.json();
+        if (uploadJson.url) logoUrl = uploadJson.url;
       }
     }
 
     if (editId) {
-      await supabase
-        .from("tech_stack")
-        .update({
-          name,
-          logo_url: logoUrl,
-        })
-        .eq("id", editId);
+      await fetch(`/api/tech/${editId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, logo_url: logoUrl })
+      });
     } else {
-      await supabase.from("tech_stack").insert([
-        {
-          name,
-          logo_url: logoUrl,
-        },
-      ]);
+      await fetch("/api/tech", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, logo_url: logoUrl })
+      });
     }
 
     setSaving(false);
@@ -139,12 +113,11 @@ export default function TechStackPage() {
 
     if (!result.isConfirmed) return;
 
-    const { error } = await supabase
-      .from("tech_stack")
-      .delete()
-      .eq("id", id);
+    const res = await fetch(`/api/tech/${id}`, {
+      method: "DELETE"
+    });
 
-    if (!error) {
+    if (res.ok) {
       setTechStacks((prev) =>
         prev.filter((item) => item.id !== id)
       );
@@ -170,7 +143,7 @@ export default function TechStackPage() {
   };
 
   const handleEdit = (item: any) => {
-    setEditId(item.id);
+    setEditId(item._id || item.id);
     setName(item.name);
     setPreview(item.logo_url);
     setOpen(true);
@@ -223,7 +196,7 @@ export default function TechStackPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
               {techStacks.map((item) => (
                 <div
-                  key={item.id}
+                  key={item._id || item.id}
                   className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 hover:border-white/20 transition"
                 >
                   <div className="flex justify-between items-start mb-4">
@@ -247,7 +220,7 @@ export default function TechStackPage() {
                       </button>
 
                       <button
-                        onClick={() => handleDelete(item.id)}
+                        onClick={() => handleDelete(item._id || item.id)}
                         className="w-9 h-9 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 flex items-center justify-center hover:bg-red-500/20 transition"
                       >
                         <Trash2 size={14} />

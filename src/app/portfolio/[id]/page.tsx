@@ -8,7 +8,6 @@ export const dynamic = 'force-dynamic'
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { supabase } from '@/lib/supabase'
 import {
   ArrowLeft,
   ChevronLeft,
@@ -45,14 +44,16 @@ export default function PortfolioDetailPage() {
   }, [])
 
   const fetchProject = async () => {
-    const { data } = await supabase
-      .from('projects')
-      .select('*')
-      .eq('id', id)
-      .single()
-
-    if (data) {
-      setProject(data)
+    try {
+      const res = await fetch(`/api/projects/${id}`)
+      if (res.ok) {
+        const json = await res.json()
+        if (json.data) {
+          setProject(json.data)
+        }
+      }
+    } catch (error) {
+      console.error(error)
     }
   }
 

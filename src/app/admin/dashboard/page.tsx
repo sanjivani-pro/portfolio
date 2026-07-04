@@ -5,7 +5,6 @@ export const dynamic = 'force-dynamic';
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Sidebar from "@/app/admin/Sidebar";
-import { supabase } from "@/lib/supabase";
 import {
   Eye,
   Users,
@@ -35,17 +34,17 @@ export default function DashboardPage() {
   }, []);
 
   const checkAuth = async () => {
-    const {
-      data: { session },
-    } = await supabase.auth.getSession();
-
-    if (!session) {
+    try {
+      const res = await fetch("/api/auth/check");
+      if (!res.ok) {
+        router.replace("/admin/login");
+        return;
+      }
+      setAuthorized(true);
+      fetchDashboard();
+    } catch {
       router.replace("/admin/login");
-      return;
     }
-
-    setAuthorized(true);
-    fetchDashboard();
   };
 
   const fetchDashboard = async () => {
@@ -54,55 +53,25 @@ export default function DashboardPage() {
         projectsRes,
         certificatesRes,
         commentsRes,
-        pinnedRes,
-        recentCommentsRes,
       ] = await Promise.all([
-        supabase
-          .from("projects")
-          .select("*", {
-            count: "exact",
-            head: true,
-          }),
-
-        supabase
-          .from("certificates")
-          .select("*", {
-            count: "exact",
-            head: true,
-          }),
-
-        supabase
-          .from("comments")
-          .select("*", {
-            count: "exact",
-            head: true,
-          }),
-
-        supabase
-          .from("comments")
-          .select("*", {
-            count: "exact",
-            head: true,
-          })
-          .eq("is_pinned", true),
-
-        supabase
-          .from("comments")
-          .select("*")
-          .order("created_at", {
-            ascending: false,
-          })
-          .limit(30),
+        fetch("/api/projects").then(r => r.json()),
+        fetch("/api/certificates").then(r => r.json()),
+        fetch("/api/comments").then(r => r.json()),
       ]);
 
+      const projects = projectsRes.data || [];
+      const certificates = certificatesRes.data || [];
+      const comments = commentsRes.data || [];
+      const pinned = comments.filter((c: any) => c.is_pinned);
+
       setStats({
-        projects: projectsRes.count || 0,
-        certificates: certificatesRes.count || 0,
-        comments: commentsRes.count || 0,
-        pinned: pinnedRes.count || 0,
+        projects: projects.length,
+        certificates: certificates.length,
+        comments: comments.length,
+        pinned: pinned.length,
       });
 
-      setRecentComments(recentCommentsRes.data || []);
+      setRecentComments(comments.slice(0, 30));
     } catch (err) {
       console.error("Dashboard fetch error:", err);
     }

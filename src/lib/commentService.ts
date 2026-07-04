@@ -1,49 +1,38 @@
-import { supabase } from '@/lib/supabase'
-
 export const fetchCommentsService = async () => {
-  const { data, error } = await supabase
-    .from('comments')
-    .select('*')
-    .order('is_pinned', { ascending: false })
-    .order('created_at', { ascending: false })
-
-  if (error) throw error
-
-  return data || []
+  const res = await fetch('/api/comments');
+  if (!res.ok) return [];
+  const json = await res.json();
+  return json.data || [];
 }
 
 export const likeCommentService = async (
-  id: number,
+  id: string,
   currentLikes: number
 ) => {
   const newLikes = (currentLikes || 0) + 1
-
-  const { error } = await supabase
-    .from('comments')
-    .update({ likes: newLikes })
-    .eq('id', id)
-
-  if (error) throw error
-
-  return newLikes
+  const res = await fetch(`/api/comments/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ likes: newLikes })
+  });
+  if (!res.ok) throw new Error('Failed to like comment');
+  return newLikes;
 }
 
 export const uploadCommentImageService = async (
   image: File
 ) => {
-  const fileName = `${Date.now()}-${image.name}`
+  const formData = new FormData();
+  formData.append('file', image);
 
-  const { error } = await supabase.storage
-    .from('comments')
-    .upload(fileName, image)
+  const res = await fetch('/api/upload', {
+    method: 'POST',
+    body: formData
+  });
 
-  if (error) throw error
-
-  const { data } = supabase.storage
-    .from('comments')
-    .getPublicUrl(fileName)
-
-  return data.publicUrl
+  if (!res.ok) throw new Error('Upload failed');
+  const json = await res.json();
+  return json.url;
 }
 
 export const createCommentService = async ({
@@ -55,22 +44,19 @@ export const createCommentService = async ({
   comment: string
   imageUrl: string | null
 }) => {
-  const { data, error } = await supabase
-    .from('comments')
-    .insert([
-      {
-        name,
-        comment,
-        image_url: imageUrl,
-        likes: 0,
-        replies: [],
-        is_pinned: false,
-      },
-    ])
-    .select()
-    .single()
-
-  if (error) throw error
-
-  return data
+  const res = await fetch('/api/comments', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name,
+      comment,
+      image_url: imageUrl,
+      likes: 0,
+      replies: [],
+      is_pinned: false,
+    })
+  });
+  if (!res.ok) throw new Error('Failed to create comment');
+  const json = await res.json();
+  return json.data;
 }

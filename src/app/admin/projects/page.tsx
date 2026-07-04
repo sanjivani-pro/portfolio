@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import Sidebar from "@/app/admin/Sidebar";
 import { Plus } from "lucide-react";
 import AddProjectModal from "./AddProjectModal";
-import { supabase } from "@/lib/supabase";
 
 export default function ProjectsPage() {
   const router = useRouter();
@@ -18,42 +17,27 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     fetchProjects();
-
-    const channel = supabase
-      .channel("projects-realtime")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "projects",
-        },
-        () => {
-          fetchProjects();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
   }, []);
 
   const fetchProjects = async () => {
-    const { data, error } = await supabase
-      .from("projects")
-      .select("*");
+    try {
+      const res = await fetch("/api/projects");
+      if (res.ok) {
+        const json = await res.json();
+        const data = json.data;
+        if (data) {
+          const sortedProjects = data.sort(
+            (a: any, b: any) =>
+              new Date(a.created_at).getTime() -
+              new Date(b.created_at).getTime()
+          );
 
-    if (!error && data) {
-      const sortedProjects = data.sort(
-        (a: any, b: any) =>
-          new Date(a.created_at).getTime() -
-          new Date(b.created_at).getTime()
-      );
-
-      setProjects(sortedProjects);
+          setProjects(sortedProjects);
+        }
+      }
+    } catch (error) {
+      console.error(error);
     }
-
     setLoading(false);
   };
 

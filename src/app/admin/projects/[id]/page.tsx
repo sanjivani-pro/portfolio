@@ -5,7 +5,6 @@ export const dynamic = 'force-dynamic';
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { supabase } from "@/lib/supabase";
 import Swal from "sweetalert2";
 
 import {
@@ -35,14 +34,19 @@ export default function ProjectDetailPage() {
   }, []);
 
   const fetchProject = async () => {
-    const { data } = await supabase
-      .from("projects")
-      .select("*")
-      .eq("id", id)
-      .single();
-
-    setProject(data);
-    setForm(data);
+    try {
+      const res = await fetch(`/api/projects/${id}`);
+      if (res.ok) {
+        const json = await res.json();
+        const data = json.data;
+        if (data) {
+          data.technologies = Array.isArray(data.technologies) ? data.technologies.join(", ") : data.technologies;
+          data.key_features = Array.isArray(data.key_features) ? data.key_features.join(", ") : data.key_features;
+          setProject(data);
+          setForm(data);
+        }
+      }
+    } catch (e) { console.error(e) }
   };
 
   const handleDelete = async () => {
@@ -62,9 +66,9 @@ export default function ProjectDetailPage() {
 
   if (!result.isConfirmed) return;
 
-  const { error } = await supabase.from("projects").delete().eq("id", id);
+  const res = await fetch(`/api/projects/${id}`, { method: "DELETE" });
 
-  if (!error) {
+  if (res.ok) {
     await Swal.fire({
       title: "Berhasil!",
       text: "Project berhasil dihapus.",
@@ -88,12 +92,17 @@ export default function ProjectDetailPage() {
 };
 
   const handleUpdate = async () => {
-  const { error } = await supabase
-    .from("projects")
-    .update(form)
-    .eq("id", id);
+  const res = await fetch(`/api/projects/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...form,
+      technologies: (form.technologies || "").split(',').map((s:string) => s.trim()).filter((s:string) => s),
+      key_features: (form.key_features || "").split(',').map((s:string) => s.trim()).filter((s:string) => s),
+    })
+  });
 
-  if (!error) {
+  if (res.ok) {
     setProject(form);
     setEditMode(false);
 

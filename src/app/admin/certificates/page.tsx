@@ -5,7 +5,6 @@ export const dynamic = 'force-dynamic';
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Pencil, X, Upload } from "lucide-react";
 import Sidebar from "@/app/admin/Sidebar";
-import { supabase } from "@/lib/supabase";
 import Swal from "sweetalert2";
 
 export default function CertificatesPage() {
@@ -23,38 +22,19 @@ export default function CertificatesPage() {
 
   useEffect(() => {
     fetchCertificates();
-
-    const channel = supabase
-      .channel("certificates-realtime")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "certificates",
-        },
-        () => {
-          fetchCertificates();
-        },
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
   }, []);
 
   const fetchCertificates = async () => {
-  const { data } = await supabase
-    .from("certificates")
-    .select("*")
-    .order("created_at", {
-      ascending: true,
-    });
-
-  setCertificates(data || []);
-  setLoading(false);
-};
+    try {
+      const res = await fetch("/api/certificates");
+      if (res.ok) {
+        const json = await res.json();
+        const data = json.data || [];
+        setCertificates(data);
+      }
+    } catch {}
+    setLoading(false);
+  };
 
   const resetForm = () => {
     setTitle("");
@@ -80,36 +60,30 @@ export default function CertificatesPage() {
     let imageUrl = preview;
 
     if (image) {
-      const fileName = `certificate-${Date.now()}-${image.name}`;
-
-      const { error: uploadError } = await supabase.storage
-        .from("certificates")
-        .upload(fileName, image);
-
-      if (!uploadError) {
-        const { data } = supabase.storage
-          .from("certificates")
-          .getPublicUrl(fileName);
-
-        imageUrl = data.publicUrl;
+      const formData = new FormData();
+      formData.append('file', image);
+      const uploadRes = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData
+      });
+      if (uploadRes.ok) {
+        const uploadJson = await uploadRes.json();
+        if (uploadJson.url) imageUrl = uploadJson.url;
       }
     }
 
     if (editId) {
-      await supabase
-        .from("certificates")
-        .update({
-          title,
-          image_url: imageUrl,
-        })
-        .eq("id", editId);
+      await fetch(`/api/certificates/${editId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, image_url: imageUrl })
+      });
     } else {
-      await supabase.from("certificates").insert([
-        {
-          title,
-          image_url: imageUrl,
-        },
-      ]);
+      await fetch("/api/certificates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, image_url: imageUrl })
+      });
     }
 
     setSaving(false);
@@ -136,9 +110,11 @@ fetchCertificates();
 
     if (!result.isConfirmed) return;
 
-    const { error } = await supabase.from("certificates").delete().eq("id", id);
+    const res = await fetch(`/api/certificates/${id}`, {
+      method: "DELETE"
+    });
 
-    if (!error) {
+    if (res.ok) {
       setCertificates((prev) => prev.filter((item) => item.id !== id));
 
       Swal.fire({
@@ -164,7 +140,7 @@ fetchCertificates();
   const handleEdit = (item: any) => {
     setTitle(item.title);
     setPreview(item.image_url);
-    setEditId(item.id);
+    setEditId(item._id || item.id);
     setOpen(true);
   };
 
@@ -209,7 +185,7 @@ fetchCertificates();
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5 pb-6">
               {certificates.map((item) => (
                 <div
-                  key={item.id}
+                  key={item._id || item.id}
                   className="border border-white/10 bg-white/[0.03] rounded-2xl p-4 hover:border-white/25 hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
                   {/* IMAGE */}
@@ -247,7 +223,7 @@ fetchCertificates();
                     </button>
 
                     <button
-                      onClick={() => handleDelete(item.id)}
+                      onClick={() => handleDelete(item._id || item.id)}
                       className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition flex items-center justify-center text-red-300"
                     >
                       <Trash2 size={15} />

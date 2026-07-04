@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
 import { Upload, X } from "lucide-react";
 
 export default function AddProjectModal({
@@ -78,38 +77,38 @@ export default function AddProjectModal({
       const uploadedUrls: string[] = [];
 
       for (const image of images) {
-        const fileName = `${Date.now()}-${Math.random()}-${image.name}`;
+        const formData = new FormData();
+        formData.append('file', image);
 
-        const { error: uploadError } =
-          await supabase.storage
-            .from("projects")
-            .upload(fileName, image);
+        const uploadRes = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData
+        });
 
-        if (uploadError) continue;
-
-        const { data } = supabase.storage
-          .from("projects")
-          .getPublicUrl(fileName);
-
-        uploadedUrls.push(data.publicUrl);
+        if (uploadRes.ok) {
+          const uploadJson = await uploadRes.json();
+          if (uploadJson.url) uploadedUrls.push(uploadJson.url);
+        }
       }
 
-      const { data, error } = await supabase
-        .from("projects")
-        .insert([
-          {
-            title,
-            description: desc,
-            live_url: live || null,
-            github_url: github || null,
-            technologies: tech,
-            key_features: features,
-            image_url: uploadedUrls[0] || null,
-            image_urls: uploadedUrls,
-          },
-        ])
-        .select()
-        .single();
+      const res = await fetch("/api/projects", {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title,
+          description: desc,
+          live_url: live || null,
+          github_url: github || null,
+          technologies: tech.split(',').map(s=>s.trim()).filter(s=>s),
+          key_features: features.split(',').map(s=>s.trim()).filter(s=>s),
+          image_url: uploadedUrls[0] || null,
+          image_urls: uploadedUrls,
+        })
+      });
+
+      const json = await res.json();
+      const error = !res.ok;
+      const data = json.data;
 
       if (error) {
         showToast("Gagal simpan");

@@ -3,7 +3,6 @@
 export const dynamic = 'force-dynamic';
 
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 import {
   Lock,
@@ -30,17 +29,20 @@ export default function LoginPage() {
     setErrorMsg("");
     setSuccessMsg("");
 
-    if (!email || !password) {
-      setErrorMsg("Please fill email and password");
+    if (!password) {
+      setErrorMsg("Please fill password");
       return;
     }
 
     setLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
     });
+
+    const error = !res.ok;
 
     setLoading(false);
 

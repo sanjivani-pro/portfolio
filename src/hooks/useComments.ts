@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { supabase } from '@/lib/supabase'
 import {
   fetchCommentsService,
   createCommentService,
@@ -15,26 +14,6 @@ export default function useComments() {
 
   useEffect(() => {
     fetchInitialComments()
-
-    const channel = supabase
-      .channel('comments-live')
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'comments',
-        },
-        async () => {
-          const data = await fetchCommentsService()
-          setComments(data)
-        }
-      )
-      .subscribe()
-
-    return () => {
-      supabase.removeChannel(channel)
-    }
   }, [])
 
   const fetchInitialComments = async () => {
@@ -83,7 +62,7 @@ export default function useComments() {
   }
 
   const likeComment = async (
-    id: number,
+    id: string,
     currentLikes: number
   ) => {
     const liked = localStorage.getItem(`liked-${id}`)

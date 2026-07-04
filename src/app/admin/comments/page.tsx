@@ -4,7 +4,6 @@ export const dynamic = 'force-dynamic';
 
 import { useEffect, useState } from "react";
 import Sidebar from "@/app/admin/Sidebar";
-import { supabase } from "@/lib/supabase";
 import Swal from "sweetalert2";
 import {
   Trash2,
@@ -22,37 +21,22 @@ export default function AdminCommentsPage() {
 
   useEffect(() => {
     fetchComments();
-
-    const channel = supabase
-      .channel("comments-realtime")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "comments",
-        },
-        () => {
-          fetchComments();
-        },
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
   }, []);
 
   const fetchComments = async () => {
     setLoading(true);
-
-    const { data } = await supabase
-      .from("comments")
-      .select("*")
-      .order("is_pinned", { ascending: false })
-      .order("created_at", { ascending: false });
-
-    setComments(data || []);
+    try {
+      const res = await fetch("/api/comments");
+      if (res.ok) {
+        const json = await res.json();
+        const data = json.data || [];
+        const sorted = data.sort((a: any, b: any) => {
+          if (a.is_pinned !== b.is_pinned) return b.is_pinned ? 1 : -1;
+          return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+        });
+        setComments(sorted);
+      }
+    } catch {}
     setLoading(false);
   };
 
@@ -72,9 +56,10 @@ export default function AdminCommentsPage() {
 
     if (!result.isConfirmed) return;
 
-    await supabase.from("comments").delete().eq("id", id);
-
-    setComments((prev) => prev.filter((item) => item.id !== id));
+    const res = await fetch(`/api/comments/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      setComments((prev) => prev.filter((item) => (item._id || item.id) !== id));
+    }
 
     Swal.fire({
       title: "Deleted",
@@ -90,16 +75,15 @@ export default function AdminCommentsPage() {
   const togglePin = async (id: number, current: boolean) => {
     const newValue = !current;
 
-    await supabase
-      .from("comments")
-      .update({
-        is_pinned: newValue,
-      })
-      .eq("id", id);
+    await fetch(`/api/comments/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ is_pinned: newValue })
+    });
 
     setComments((prev) =>
       prev.map((item) =>
-        item.id === id
+        (item._id || item.id) === id
           ? {
               ...item,
               is_pinned: newValue,
@@ -116,17 +100,15 @@ export default function AdminCommentsPage() {
       ? (likes || 0) + 1
       : Math.max((likes || 1) - 1, 0);
 
-    await supabase
-      .from("comments")
-      .update({
-        likes: newLikes,
-        liked_by_admin: newLiked,
-      })
-      .eq("id", id);
+    await fetch(`/api/comments/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ likes: newLikes, liked_by_admin: newLiked })
+    });
 
     setComments((prev) =>
       prev.map((item) =>
-        item.id === id
+        (item._id || item.id) === id
           ? {
               ...item,
               likes: newLikes,
@@ -142,7 +124,7 @@ export default function AdminCommentsPage() {
 
     if (!text?.trim()) return;
 
-    const target = comments.find((x) => x.id === commentId);
+    const target = comments.find((x) => (x._id || x.id) === commentId);
 
     const oldReplies = target?.replies || [];
 
@@ -154,16 +136,15 @@ export default function AdminCommentsPage() {
 
     const updatedReplies = [...oldReplies, newReply];
 
-    await supabase
-      .from("comments")
-      .update({
-        replies: updatedReplies,
-      })
-      .eq("id", commentId);
+    await fetch(`/api/comments/${commentId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ replies: updatedReplies })
+    });
 
     setComments((prev) =>
       prev.map((item) =>
-        item.id === commentId
+        (item._id || item.id) === commentId
           ? {
               ...item,
               replies: updatedReplies,
@@ -217,7 +198,7 @@ export default function AdminCommentsPage() {
             ) : (
               comments.map((comment) => (
                 <div
-                  key={comment.id}
+                  key={comment._id || comment.id}
                   className="rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 hover:border-white/20 transition"
                 >
                   <div className="flex flex-col gap-5">
@@ -268,7 +249,7 @@ export default function AdminCommentsPage() {
                         <button
                           onClick={() =>
                             addLike(
-                              comment.id,
+                              comment._id || comment.id,
                               comment.likes,
                               comment.liked_by_admin,
                             )
@@ -289,7 +270,7 @@ export default function AdminCommentsPage() {
 
                         <button
                           onClick={() =>
-                            togglePin(comment.id, comment.is_pinned)
+                            togglePin(comment._id || comment.id, comment.is_pinned)
                           }
                           className={`w-11 h-11 rounded-2xl border flex items-center justify-center transition ${
                             comment.is_pinned
@@ -301,7 +282,7 @@ export default function AdminCommentsPage() {
                         </button>
 
                         <button
-                          onClick={() => deleteComment(comment.id)}
+                          onClick={() => deleteComment(comment._id || comment.id)}
                           className="w-11 h-11 rounded-2xl bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 transition flex items-center justify-center text-red-300"
                         >
                           <Trash2 size={15} />
@@ -313,11 +294,11 @@ export default function AdminCommentsPage() {
                     <div className="border-t border-white/5 pt-4">
                       <div className="flex items-center gap-2">
                         <input
-                          value={replyText[comment.id] || ""}
+                          value={replyText[comment._id || comment.id] || ""}
                           onChange={(e) =>
                             setReplyText((prev) => ({
                               ...prev,
-                              [comment.id]: e.target.value,
+                              [comment._id || comment.id]: e.target.value,
                             }))
                           }
                           placeholder="Reply..."
@@ -325,7 +306,7 @@ export default function AdminCommentsPage() {
                         />
 
                         <button
-                          onClick={() => sendReply(comment.id)}
+                          onClick={() => sendReply(comment._id || comment.id)}
                           className="h-11 min-w-[54px] px-4 rounded-2xl bg-white text-black hover:opacity-90 transition flex items-center justify-center"
                         >
                           <Send size={15} />

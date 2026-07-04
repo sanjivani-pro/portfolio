@@ -1,34 +1,20 @@
-import { supabase } from '@/lib/supabase'
-
 export const fetchProjects = async () => {
-  const { data } = await supabase
-    .from('projects')
-    .select('*')
-    .order('created_at', {
-      ascending: true,
-    })
-
-  return data || []
+  const res = await fetch('/api/projects');
+  if (!res.ok) return [];
+  const json = await res.json();
+  return json.data || [];
 }
 
 export const fetchCertificates = async () => {
-  const { data } = await supabase
-    .from('certificates')
-    .select('*')
-    .order('created_at', {
-      ascending: true,
-    })
-
-  return data || []
+  const res = await fetch('/api/certificates');
+  if (!res.ok) return [];
+  const json = await res.json();
+  return json.data || [];
 }
 
 export const fetchTechStacks = async () => {
-  const { data } = await supabase
-    .from('tech_stack')
-    .select('*')
-    .order('created_at', {
-      ascending: true,
-    })
-
-  return data || []
+  const res = await fetch('/api/tech');
+  if (!res.ok) return [];
+  const json = await res.json();
+  return json.data || [];
 }
